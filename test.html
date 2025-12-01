@@ -1,0 +1,169 @@
+import { useState, useEffect } from "react";
+import { apiRequest } from "../../utils/api";
+
+const DeliveryAddressForm = ({ onAddressSubmit }) => {
+  const [deliveryDetails, setDeliveryDetails] = useState({
+    name: "", // Add this field
+    phone: "", // Add this field
+    houseName: "",
+    addressLine1: "", // Changed from "address" to match schema
+    landmark: "", // Add this field
+    district: "",
+    panchayath: "",
+    pincode: "",
+    addressType: "Home", // Add this field
+  });
+
+  // ... rest of your component code
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setDeliveryDetails((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // ... rest of your component code
+
+  return (
+    <div className="bg-white shadow-xl rounded-2xl p-6 sm:p-8 max-w-xl mx-auto lg:mx-0 border border-purple-200 mt-6">
+      <h2 className="text-lg sm:text-xl font-bold text-gray-800 mb-4">
+        Enter Delivery Details
+      </h2>
+
+      <form onSubmit={handleSubmit} className="space-y-4">
+        {/* Add Name and Phone fields */}
+        <input
+          type="text"
+          name="name"
+          value={deliveryDetails.name}
+          onChange={handleInputChange}
+          placeholder="Your Name"
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+        />
+
+        <input
+          type="tel"
+          name="phone"
+          value={deliveryDetails.phone}
+          onChange={handleInputChange}
+          placeholder="Phone Number"
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+        />
+
+        {/* House Name */}
+        <input
+          type="text"
+          name="houseName"
+          value={deliveryDetails.houseName}
+          onChange={handleInputChange}
+          placeholder="House Name / Flat No."
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+        />
+
+        {/* Address - changed name to addressLine1 */}
+        <textarea
+          name="addressLine1"
+          value={deliveryDetails.addressLine1}
+          onChange={handleInputChange}
+          placeholder="Street Address"
+          rows="2"
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm resize-none"
+          required
+        />
+
+        {/* Landmark */}
+        <input
+          type="text"
+          name="landmark"
+          value={deliveryDetails.landmark}
+          onChange={handleInputChange}
+          placeholder="Landmark (Optional)"
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+        />
+
+        {/* District */}
+        <select
+          name="district"
+          value={deliveryDetails.district}
+          onChange={handleInputChange}
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+        >
+          <option value="">Select District</option>
+          {districts.map((district, index) => (
+            <option key={index} value={district.District}>
+              {district.District}
+            </option>
+          ))}
+        </select>
+
+        {/* Panchayath */}
+        <select
+          name="panchayath"
+          value={deliveryDetails.panchayath}
+          onChange={handleInputChange}
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+          disabled={!deliveryDetails.district}
+        >
+          <option value="">Select Panchayath</option>
+          {panchayaths.map((panchayath, index) => (
+            <option key={index} value={panchayath}>
+              {panchayath}
+            </option>
+          ))}
+        </select>
+
+        {/* Pincode */}
+        <select
+          name="pincode"
+          value={deliveryDetails.pincode}
+          onChange={handleInputChange}
+          className="w-full px-4 py-3 rounded-lg border border-gray-300 outline-none focus:border-purple-500 text-sm"
+          required
+          disabled={!deliveryDetails.district}
+        >
+          <option value="">Select Pincode</option>
+          {pincodes.map((pincode, index) => (
+            <option key={index} value={pincode}>
+              {pincode}
+            </option>
+          ))}
+        </select>
+
+        {/* Address Type */}
+        <div className="flex gap-4">
+          {['Home', 'Work', 'Other'].map(type => (
+            <label key={type} className="flex items-center">
+              <input
+                type="radio"
+                name="addressType"
+                value={type}
+                checked={deliveryDetails.addressType === type}
+                onChange={handleInputChange}
+                className="mr-2"
+              />
+              <span>{type}</span>
+            </label>
+          ))}
+        </div>
+
+        {/* Submit Button */}
+        <button
+          type="submit"
+          className="w-full bg-yellow-400 hover:bg-yellow-300 px-6 py-3 rounded-lg font-bold text-gray-900 transition text-sm disabled:opacity-50 disabled:cursor-not-allowed"
+          disabled={submitting}
+        >
+          {submitting ? "Processing..." : "Find Local Stores"}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default DeliveryAddressForm;

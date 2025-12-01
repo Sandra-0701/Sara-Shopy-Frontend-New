@@ -19,7 +19,7 @@ export default function SubCategoryTable() {
         const subData = await subRes.json();
         setSubcategories(subData);
 
-        // Fetch categories for the dropdown
+        // Fetch categories for dropdown
         const catRes = await fetch(`${API_BASE_URL}/api/admin/categories`);
         const catData = await catRes.json();
         setCategories(catData);
@@ -135,9 +135,11 @@ export default function SubCategoryTable() {
   }
 
   return (
-    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-6">
-      <h2 className="text-xl font-semibold text-white mb-6">Subcategory Table</h2>
-      <div className="overflow-x-auto">
+    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-4 sm:p-6">
+      <h2 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">Subcategory Table</h2>
+      
+      {/* Desktop Table View */}
+      <div className="hidden lg:block overflow-x-auto">
         <table className="min-w-full">
           <thead>
             <tr className="border-b border-gray-800">
@@ -179,6 +181,7 @@ export default function SubCategoryTable() {
                       />
                     )}
                   </td>
+                  
                   {/* Name column */}
                   <td className="py-3 px-4 text-white">
                     {editingId === sub._id ? (
@@ -192,6 +195,7 @@ export default function SubCategoryTable() {
                       sub.name
                     )}
                   </td>
+                  
                   {/* Category column */}
                   <td className="py-3 px-4 text-white">
                     {editingId === sub._id ? (
@@ -207,12 +211,13 @@ export default function SubCategoryTable() {
                         ))}
                       </select>
                     ) : (
-                      // ✅ FIXED: Check if sub.category is a truthy object before accessing .name
+                      // Check if sub.category is a truthy object before accessing .name
                       sub.category && typeof sub.category === 'object' && sub.category.name
                         ? sub.category.name
                         : getCategoryName(sub.category)
                     )}
                   </td>
+                  
                   {/* Actions column */}
                   <td className="py-3 px-4">
                     <div className="flex gap-2">
@@ -240,6 +245,104 @@ export default function SubCategoryTable() {
             )}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile & Tablet Card View */}
+      <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        {subcategories.length > 0 ? (
+          subcategories.map((sub) => (
+            <div key={sub._id} className="bg-gray-800 rounded-lg p-4 border border-gray-700">
+              {/* Subcategory Header with Image and Actions */}
+              <div className="flex justify-between items-start mb-3">
+                <div className="flex items-center gap-3">
+                  {editingId === sub._id ? (
+                    <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-700 rounded-md overflow-hidden border border-gray-600 flex items-center justify-center">
+                      {imagePreview ? (
+                        <img src={imagePreview} alt="Preview" className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-gray-500 text-xs">No image</span>
+                      )}
+                    </div>
+                  ) : (
+                    <img
+                      src={`${API_BASE_URL}${sub.imageUrl}`}
+                      alt={sub.name}
+                      className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md border border-gray-700"
+                      onError={(e) => {
+                        e.target.onerror = null;
+                        e.target.src = "https://via.placeholder.com/80x80?text=No+Image";
+                      }}
+                    />
+                  )}
+                  <h3 className="text-white font-medium text-lg">
+                    {editingId === sub._id ? (
+                      <input
+                        type="text"
+                        value={editForm.name}
+                        onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                        className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded w-full focus:outline-none focus:border-yellow-500"
+                      />
+                    ) : (
+                      sub.name
+                    )}
+                  </h3>
+                </div>
+                <div className="flex gap-2">
+                  {editingId === sub._id ? (
+                    <>
+                      <button onClick={() => handleUpdate(sub._id)} className="p-2 text-green-500 hover:text-green-400" title="Save"><FiCheck size={18} /></button>
+                      <button onClick={handleCancelEdit} className="p-2 text-gray-400 hover:text-red-500" title="Cancel"><FiX size={18} /></button>
+                    </>
+                  ) : (
+                    <>
+                      <button onClick={() => handleEdit(sub)} className="p-2 text-gray-400 hover:text-yellow-500" title="Edit"><FiEdit2 size={18} /></button>
+                      <button onClick={() => handleDelete(sub._id)} className="p-2 text-gray-400 hover:text-red-500" title="Delete"><FiTrash2 size={18} /></button>
+                    </>
+                  )}
+                </div>
+              </div>
+
+              {/* Category Section */}
+              <div className="mb-3">
+                <h4 className="text-gray-400 font-medium mb-2">Category</h4>
+                {editingId === sub._id ? (
+                  <select
+                    value={editForm.category}
+                    onChange={(e) => setEditForm({ ...editForm, category: e.target.value })}
+                    className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded w-full focus:outline-none focus:border-yellow-500"
+                  >
+                    {categories.map((cat) => (
+                      <option key={cat._id} value={cat._id}>
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <p className="text-gray-300">
+                    {sub.category && typeof sub.category === 'object' && sub.category.name
+                      ? sub.category.name
+                      : getCategoryName(sub.category)
+                    }
+                  </p>
+                )}
+              </div>
+
+              {/* Image Upload Section for Edit Mode */}
+              {editingId === sub._id && (
+                <div>
+                  <label className="text-yellow-500 cursor-pointer text-sm flex items-center gap-1">
+                    Change Image
+                    <input type="file" accept="image/*" onChange={handleImageChange} className="hidden" />
+                  </label>
+                </div>
+              )}
+            </div>
+          ))
+        ) : (
+          <div className="col-span-1 md:col-span-2 py-8 text-center text-gray-500">
+            No subcategories found.
+          </div>
+        )}
       </div>
     </div>
   );

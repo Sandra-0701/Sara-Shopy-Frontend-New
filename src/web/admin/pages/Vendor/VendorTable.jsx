@@ -138,9 +138,9 @@ export default function VendorTable() {
   }
 
   return (
-    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-6">
+    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-4 sm:p-6">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-4">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 sm:mb-6 gap-4">
         <h2 className="text-xl font-semibold text-white">Vendor Table</h2>
 
         {/* Search */}
@@ -156,8 +156,8 @@ export default function VendorTable() {
         </div>
       </div>
 
-      {/* Table */}
-      <div className="overflow-x-auto">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block overflow-x-auto">
         <table className="min-w-full">
           <thead>
             <tr className="border-b border-gray-800">
@@ -312,6 +312,94 @@ export default function VendorTable() {
             )}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile & Tablet Card View */}
+      <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        {sorted.length > 0 ? (
+          sorted.map((vendor) => (
+            <div key={vendor._id} className="bg-gray-800 rounded-lg p-4 border border-gray-700">
+              {/* Vendor Header with Actions */}
+              <div className="flex justify-between items-start mb-3">
+                <div>
+                  <h3 className="text-white font-medium text-lg">{vendor.username}</h3>
+                  <p className="text-gray-400 text-sm">{vendor.category}</p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handleDelete(vendor._id)}
+                    className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                    title="Delete"
+                  >
+                    <FiTrash2 size={18} />
+                  </button>
+                </div>
+              </div>
+
+              {/* Vendor Details */}
+              <div className="space-y-2 text-sm">
+                {/* Phone */}
+                <div className="flex items-center">
+                  <span className="text-gray-400 w-24">Phone:</span>
+                  <span className="text-gray-300">{vendor.phone}</span>
+                </div>
+
+                {/* Location */}
+                <div>
+                  <span className="text-gray-400">Location:</span>
+                  <div className="text-gray-300 mt-1">
+                    <div>{vendor.place}</div>
+                    <div className="text-xs text-gray-500">{vendor.pincode}, {vendor.state}</div>
+                  </div>
+                </div>
+
+                {/* Verification Status */}
+                <div className="flex items-center">
+                  <span className="text-gray-400 w-24">Verified:</span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => toggleVerification(vendor._id)}
+                      className={`relative inline-flex h-5 w-9 items-center rounded-full transition-colors ${
+                        vendor.isVerified ? "bg-green-600" : "bg-gray-600"
+                      }`}
+                    >
+                      <span
+                        className={`inline-block h-3 w-3 transform rounded-full bg-white transition-transform ${
+                          vendor.isVerified
+                            ? "translate-x-5"
+                            : "translate-x-1"
+                        }`}
+                      />
+                    </button>
+                    <span className="text-xs text-gray-400">
+                      {vendor.isVerified ? "Verified" : "Not Verified"}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Shop Details */}
+                <div>
+                  <span className="text-gray-400">Shop:</span>
+                  <div className="text-gray-300 mt-1">
+                    <div>{vendor.shopName}</div>
+                    <div className="text-xs text-gray-500">{vendor.shopAddress}</div>
+                    <div className="text-xs text-gray-500">{vendor.shopPincode}</div>
+                  </div>
+                </div>
+
+                {/* Aadhar */}
+                <div className="flex items-center">
+                  <span className="text-gray-400 w-24">Aadhar:</span>
+                  <span className="text-gray-300 text-xs">{vendor.aadhar_number}</span>
+                </div>
+              </div>
+            </div>
+          ))
+        ) : (
+          <div className="col-span-1 md:col-span-2 py-8 text-center text-gray-500">
+            No vendors found.
+          </div>
+        )}
       </div>
     </div>
   );

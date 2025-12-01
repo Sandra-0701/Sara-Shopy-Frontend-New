@@ -176,51 +176,34 @@ export default function AddProductModal({ closeModal }) {
   };
 
   return (
-    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex justify-center items-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex justify-center items-center z-50 p-2 sm:p-4">
       <div className="bg-gray-900/95 backdrop-blur-md rounded-lg w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-gray-800 shadow-2xl">
         {/* Header */}
-        <div className="flex justify-between items-center p-6 border-b border-gray-800">
-          <h3 className="text-xl font-semibold text-white">Add New Product</h3>
+        <div className="flex justify-between items-center p-4 sm:p-6 border-b border-gray-800">
+          <h3 className="text-lg sm:text-xl font-semibold text-white">Add New Product</h3>
           <button
             onClick={closeModal}
-            className="text-gray-400 hover:text-white transition-colors"
+            className="text-gray-400 hover:text-white transition-colors p-1"
           >
-            <FiX size={24} />
+            <FiX size={20} sm:size={24} />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Product Name and Brand in the same row */}
-            <div>
-              <label className="block text-gray-400 mb-2">Product Name</label>
-              <div className="relative">
-                <FiPackage className="absolute left-3 top-3 text-gray-500" />
-                <input
-                  type="text"
-                  name="name"
-                  placeholder="Enter product name"
-                  value={formData.name}
-                  onChange={handleInputChange}
-                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-yellow-500 ${
-                    errors.name ? "border-red-500" : "border-gray-700"
-                  }`}
-                />
-              </div>
-              {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
-            </div>
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6">
+          <div className="grid grid-cols-1 gap-4 sm:gap-6">
+            
 
             {/* Brand */}
             <div>
-              <label className="block text-gray-400 mb-2">Brand (Optional)</label>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Brand (Optional)</label>
               <div className="relative">
-                <FiTag className="absolute left-3 top-3 text-gray-500" />
+                <FiTag className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base" />
                 <select
                   name="brandId"
                   value={formData.brandId}
                   onChange={handleInputChange}
-                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-yellow-500 appearance-none ${
+                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 appearance-none ${
                     errors.brandId ? "border-red-500" : "border-gray-700"
                   }`}
                 >
@@ -230,57 +213,79 @@ export default function AddProductModal({ closeModal }) {
                   ))}
                 </select>
               </div>
-              {errors.brandId && <p className="text-red-500 text-sm mt-1">{errors.brandId}</p>}
+              {errors.brandId && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.brandId}</p>}
             </div>
 
-            {/* Category */}
+            {/* Product Name */}
             <div>
-              <label className="block text-gray-400 mb-2">Category</label>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Product Name</label>
               <div className="relative">
-                <FiTag className="absolute left-3 top-3 text-gray-500" />
-                <select
-                  name="categoryId"
-                  value={formData.categoryId}
+                <FiPackage className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base" />
+                <input
+                  type="text"
+                  name="name"
+                  placeholder="Enter product name"
+                  value={formData.name}
                   onChange={handleInputChange}
-                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-yellow-500 appearance-none ${
-                    errors.categoryId ? "border-red-500" : "border-gray-700"
+                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 ${
+                    errors.name ? "border-red-500" : "border-gray-700"
                   }`}
-                >
-                  <option value="">Select category</option>
-                  {categories.map(cat => (
-                    <option key={cat._id} value={cat._id}>{cat.name}</option>
-                  ))}
-                </select>
+                />
               </div>
-              {errors.categoryId && <p className="text-red-500 text-sm mt-1">{errors.categoryId}</p>}
+              {errors.name && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.name}</p>}
             </div>
 
-            {/* Subcategory */}
-            <div>
-              <label className="block text-gray-400 mb-2">Subcategory</label>
-              <div className="relative">
-                <FiTag className="absolute left-3 top-3 text-gray-500" />
-                <select
-                  name="subcategoryId"
-                  value={formData.subcategoryId}
-                  onChange={handleInputChange}
-                  disabled={!formData.categoryId}
-                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-yellow-500 appearance-none ${
-                    errors.subcategoryId ? "border-red-500" : "border-gray-700"
-                  } ${!formData.categoryId ? "opacity-50 cursor-not-allowed" : ""}`}
-                >
-                  <option value="">Select subcategory</option>
-                  {subcategories.map(sub => (
-                    <option key={sub._id} value={sub._id}>{sub.name}</option>
-                  ))}
-                </select>
+            {/* Category and Subcategory in a row on larger screens */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+              {/* Category */}
+              <div>
+                <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Category</label>
+                <div className="relative">
+                  <FiTag className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base" />
+                  <select
+                    name="categoryId"
+                    value={formData.categoryId}
+                    onChange={handleInputChange}
+                    className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 appearance-none ${
+                      errors.categoryId ? "border-red-500" : "border-gray-700"
+                    }`}
+                  >
+                    <option value="">Select category</option>
+                    {categories.map(cat => (
+                      <option key={cat._id} value={cat._id}>{cat.name}</option>
+                    ))}
+                  </select>
+                </div>
+                {errors.categoryId && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.categoryId}</p>}
               </div>
-              {errors.subcategoryId && <p className="text-red-500 text-sm mt-1">{errors.subcategoryId}</p>}
+
+              {/* Subcategory */}
+              <div>
+                <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Subcategory</label>
+                <div className="relative">
+                  <FiTag className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base" />
+                  <select
+                    name="subcategoryId"
+                    value={formData.subcategoryId}
+                    onChange={handleInputChange}
+                    disabled={!formData.categoryId}
+                    className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 appearance-none ${
+                      errors.subcategoryId ? "border-red-500" : "border-gray-700"
+                    } ${!formData.categoryId ? "opacity-50 cursor-not-allowed" : ""}`}
+                  >
+                    <option value="">Select subcategory</option>
+                    {subcategories.map(sub => (
+                      <option key={sub._id} value={sub._id}>{sub.name}</option>
+                    ))}
+                  </select>
+                </div>
+                {errors.subcategoryId && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.subcategoryId}</p>}
+              </div>
             </div>
 
-            {/* Quantity and Unit */}
+            {/* Quantity and Unit in a row */}
             <div>
-              <label className="block text-gray-400 mb-2">Quantity</label>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Quantity</label>
               <div className="flex">
                 <input
                   type="number"
@@ -288,7 +293,7 @@ export default function AddProductModal({ closeModal }) {
                   placeholder="Enter quantity"
                   value={formData.quantity}
                   onChange={handleInputChange}
-                  className={`flex-1 bg-gray-800/50 backdrop-blur-sm text-white border rounded-l-lg px-4 py-3 focus:outline-none focus:border-yellow-500 ${
+                  className={`flex-1 bg-gray-800/50 backdrop-blur-sm text-white border rounded-l-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 ${
                     errors.quantity ? "border-red-500" : "border-gray-700"
                   }`}
                 />
@@ -296,7 +301,7 @@ export default function AddProductModal({ closeModal }) {
                   name="unit"
                   value={formData.unit}
                   onChange={handleInputChange}
-                  className="bg-gray-800/50 backdrop-blur-sm text-white border rounded-r-lg px-4 py-3 focus:outline-none focus:border-yellow-500 border-gray-700"
+                  className="bg-gray-800/50 backdrop-blur-sm text-white border rounded-r-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 border-gray-700"
                 >
                   <option value="g">g</option>
                   <option value="kg">kg</option>
@@ -304,63 +309,63 @@ export default function AddProductModal({ closeModal }) {
                   <option value="L">L</option>
                 </select>
               </div>
-              {errors.quantity && <p className="text-red-500 text-sm mt-1">{errors.quantity}</p>}
+              {errors.quantity && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.quantity}</p>}
             </div>
 
             {/* MRP */}
             <div>
-              <label className="block text-gray-400 mb-2">MRP</label>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">MRP</label>
               <div className="relative">
-                <span className="absolute left-3 top-3 text-gray-500">₹</span>
+                <span className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base">₹</span>
                 <input
                   type="number"
                   name="mrp"
                   placeholder="Enter MRP"
                   value={formData.mrp}
                   onChange={handleInputChange}
-                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-8 pr-4 py-3 focus:outline-none focus:border-yellow-500 ${
+                  className={`w-full bg-gray-800/50 backdrop-blur-sm text-white border rounded-lg pl-7 sm:pl-8 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 ${
                     errors.mrp ? "border-red-500" : "border-gray-700"
                   }`}
                 />
               </div>
-              {errors.mrp && <p className="text-red-500 text-sm mt-1">{errors.mrp}</p>}
+              {errors.mrp && <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.mrp}</p>}
             </div>
 
             {/* Description */}
-            <div className="col-span-1 md:col-span-2">
-              <label className="block text-gray-400 mb-2">Description</label>
+            <div>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Description</label>
               <textarea
                 name="description"
                 placeholder="Enter product description"
                 value={formData.description}
                 onChange={handleInputChange}
                 rows="4"
-                className="w-full bg-gray-800/50 backdrop-blur-sm text-white border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500 resize-none"
+                className="w-full bg-gray-800/50 backdrop-blur-sm text-white border border-gray-700 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 resize-none"
               />
             </div>
 
             {/* Image Upload */}
-            <div className="col-span-1 md:col-span-2">
-              <label className="block text-gray-400 mb-2">Product Images</label>
-              <div className="flex flex-wrap gap-4 mb-4">
+            <div>
+              <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Product Images</label>
+              <div className="flex flex-wrap gap-2 sm:gap-4 mb-4">
                 {imagePreviews.map((preview, index) => (
                   <div key={index} className="relative">
                     <img 
                       src={preview} 
                       alt={`Product preview ${index + 1}`} 
-                      className="w-24 h-24 object-cover rounded-lg border border-gray-700" 
+                      className="w-16 h-16 sm:w-24 sm:h-24 object-cover rounded-lg border border-gray-700" 
                     />
                     <button
                       type="button"
                       onClick={() => removeImage(index)}
-                      className="absolute -top-2 -right-2 bg-red-500 text-white rounded-full w-6 h-6 flex items-center justify-center"
+                      className="absolute -top-1 sm:-top-2 -right-1 sm:-right-2 bg-red-500 text-white rounded-full w-5 h-5 sm:w-6 sm:h-6 flex items-center justify-center"
                     >
-                      <FiX size={14} />
+                      <FiX size={10} sm:size={14} />
                     </button>
                   </div>
                 ))}
-                <label className="w-24 h-24 bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 flex items-center justify-center cursor-pointer hover:bg-gray-700/50 transition-colors">
-                  <FiPlus className="text-gray-500" size={24} />
+                <label className="w-16 h-16 sm:w-24 sm:h-24 bg-gray-800/50 backdrop-blur-sm rounded-lg overflow-hidden border border-gray-700 flex items-center justify-center cursor-pointer hover:bg-gray-700/50 transition-colors">
+                  <FiPlus className="text-gray-500" size={20} sm:size={24} />
                   <input
                     type="file"
                     accept="image/*"
@@ -370,23 +375,23 @@ export default function AddProductModal({ closeModal }) {
                   />
                 </label>
               </div>
-              <p className="text-gray-500 text-sm">Click the plus icon to add images</p>
+              <p className="text-gray-500 text-xs sm:text-sm">Click the plus icon to add images</p>
             </div>
           </div>
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3 mt-8">
+          <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 mt-6 sm:mt-8">
             <button
               type="button"
               onClick={closeModal}
-              className="px-6 py-2 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800/50 backdrop-blur-sm transition-colors"
+              className="w-full sm:w-auto px-4 sm:px-6 py-2 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800/50 backdrop-blur-sm transition-colors text-sm sm:text-base"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2 rounded-lg bg-yellow-500 text-black font-medium hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto px-4 sm:px-6 py-2 rounded-lg bg-yellow-500 text-black font-medium hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
             >
               {isSubmitting ? "Adding..." : "Add Product"}
             </button>

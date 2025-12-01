@@ -44,11 +44,11 @@ export default function DistrictPanchayathTable() {
       
       if (res.ok) {
         if (itemType === "district") {
-          // Remove the entire district
+          // Remove of entire district
           setDistricts(districts.filter((d) => d._id !== districtId));
           alert("✅ District deleted successfully!");
         } else if (itemType === "panchayath") {
-          // Remove only the panchayath
+          // Remove only panchayath
           setDistricts(prev => 
             prev.map(district => 
               district._id === districtId 
@@ -58,7 +58,7 @@ export default function DistrictPanchayathTable() {
           );
           alert("✅ Panchayath deleted successfully!");
         } else if (itemType === "pincode") {
-          // Remove only the pin code
+          // Remove only pin code
           setDistricts(prev => 
             prev.map(district => 
               district._id === districtId 
@@ -137,7 +137,7 @@ export default function DistrictPanchayathTable() {
   // Handle submit (PUT API)
   const handleUpdate = async (id) => {
     try {
-      // Get the original district to compare
+      // Get original district to compare
       const originalDistrict = districts.find(d => d._id === id);
       
       // Find panchayaths to add (in editForm but not in original)
@@ -202,9 +202,9 @@ export default function DistrictPanchayathTable() {
         });
       }
       
-      // Update the district name if it changed
+      // Update district name if it changed
       if (originalDistrict.District !== editForm.District) {
-        // This would require a new endpoint to update the district name
+        // This would require a new endpoint to update district name
         // For now, we'll just update the local state
         setDistricts((prev) =>
           prev.map((district) =>
@@ -229,9 +229,11 @@ export default function DistrictPanchayathTable() {
   };
 
   return (
-    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-6">
-      <h2 className="text-xl font-semibold text-white mb-6">District, Panchayath & Pin Code Table</h2>
-      <div className="overflow-x-auto">
+    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-4 sm:p-6">
+      <h2 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">District, Panchayath & Pin Code Table</h2>
+      
+      {/* Desktop Table View */}
+      <div className="hidden lg:block overflow-x-auto">
         <table className="min-w-full">
           <thead>
             <tr className="border-b border-gray-800">
@@ -440,6 +442,202 @@ export default function DistrictPanchayathTable() {
             ))}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile & Tablet Card View */}
+      <div className="lg:hidden space-y-4">
+        {districts.map((district) => (
+          <div key={district._id} className="bg-gray-800 rounded-lg p-4 border border-gray-700">
+            {/* District Header with Actions */}
+            <div className="flex justify-between items-start mb-3">
+              <h3 className="text-white font-medium text-lg">
+                {editingId === district._id ? (
+                  <input
+                    type="text"
+                    value={editForm.District}
+                    onChange={(e) => setEditForm({ ...editForm, District: e.target.value })}
+                    className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded w-full focus:outline-none focus:border-yellow-500"
+                  />
+                ) : (
+                  district.District
+                )}
+              </h3>
+              <div className="flex gap-2">
+                {editingId === district._id ? (
+                  <>
+                    <button
+                      onClick={() => handleUpdate(district._id)}
+                      className="p-2 text-green-500 hover:text-green-400 transition-colors"
+                      title="Save"
+                    >
+                      <FiCheck size={18} />
+                    </button>
+                    <button
+                      onClick={handleCancelEdit}
+                      className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                      title="Cancel"
+                    >
+                      <FiX size={18} />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => handleEdit(district)}
+                      className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
+                      title="Edit"
+                    >
+                      <FiEdit2 size={18} />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(district._id, "district")}
+                      className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                      title="Delete District"
+                    >
+                      <FiTrash2 size={18} />
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+
+            {/* Panchayaths Section */}
+            <div className="mb-4">
+              <h4 className="text-gray-400 font-medium mb-2">Panchayaths</h4>
+              {editingId === district._id ? (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    {editForm.Panchayaths.map((panchayath, index) => (
+                      <div key={index} className="bg-gray-700 px-2 py-1 rounded text-sm flex items-center gap-1">
+                        {panchayath}
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePanchayath(panchayath)}
+                          className="text-red-400 hover:text-red-300"
+                        >
+                          <FiX size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {showAddPanchayath ? (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={newPanchayath}
+                        onChange={(e) => setNewPanchayath(e.target.value)}
+                        placeholder="Enter panchayath name"
+                        className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded text-sm flex-1 focus:outline-none focus:border-yellow-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddPanchayath}
+                        className="p-2 text-green-500 hover:text-green-400"
+                      >
+                        <FiCheck size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAddPanchayath(false);
+                          setNewPanchayath("");
+                        }}
+                        className="p-2 text-red-500 hover:text-red-400"
+                      >
+                        <FiX size={16} />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowAddPanchayath(true)}
+                      className="flex items-center gap-1 text-yellow-500 hover:text-yellow-400 text-sm py-1"
+                    >
+                      <FiPlus size={14} /> Add Panchayath
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1">
+                  {(district.Panchayaths || []).map((panchayath, index) => (
+                    <span key={index} className="bg-gray-700 px-2 py-1 rounded text-sm">
+                      {panchayath}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Pin Codes Section */}
+            <div>
+              <h4 className="text-gray-400 font-medium mb-2">Pin Codes</h4>
+              {editingId === district._id ? (
+                <div className="space-y-2">
+                  <div className="flex flex-wrap gap-2">
+                    {editForm.PinCodes.map((pinCode, index) => (
+                      <div key={index} className="bg-gray-700 px-2 py-1 rounded text-sm flex items-center gap-1">
+                        {pinCode}
+                        <button
+                          type="button"
+                          onClick={() => handleRemovePinCode(pinCode)}
+                          className="text-red-400 hover:text-red-300"
+                        >
+                          <FiX size={14} />
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                  
+                  {showAddPinCode ? (
+                    <div className="flex gap-2">
+                      <input
+                        type="text"
+                        value={newPinCode}
+                        onChange={(e) => setNewPinCode(e.target.value)}
+                        placeholder="Enter pin code"
+                        className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded text-sm flex-1 focus:outline-none focus:border-yellow-500"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleAddPinCode}
+                        className="p-2 text-green-500 hover:text-green-400"
+                      >
+                        <FiCheck size={16} />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setShowAddPinCode(false);
+                          setNewPinCode("");
+                        }}
+                        className="p-2 text-red-500 hover:text-red-400"
+                      >
+                        <FiX size={16} />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowAddPinCode(true)}
+                      className="flex items-center gap-1 text-yellow-500 hover:text-yellow-400 text-sm py-1"
+                    >
+                      <FiPlus size={14} /> Add Pin Code
+                    </button>
+                  )}
+                </div>
+              ) : (
+                <div className="flex flex-wrap gap-1">
+                  {(district.PinCodes || []).map((pinCode, index) => (
+                    <span key={index} className="bg-gray-700 px-2 py-1 rounded text-sm">
+                      {pinCode}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

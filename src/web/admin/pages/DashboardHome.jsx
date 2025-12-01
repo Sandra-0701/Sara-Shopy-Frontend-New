@@ -1,4 +1,3 @@
-
 import { FiShoppingBag, FiUsers, FiTrendingUp, FiPackage, FiTruck } from "react-icons/fi";
 import { MdCurrencyRupee } from "react-icons/md";
 
@@ -54,16 +53,12 @@ export default function DashboardHome() {
     }
   ];
 
-
-  
-
-
   return (
     <div className="p-2">
       <h2 className="text-2xl font-bold mb-4 text-black">Welcome to Dashboard</h2>
       
       {/* Stats Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
         {stats.map((stat, index) => (
           <div key={index} className="bg-gray-900 rounded-lg p-4 shadow-lg border border-gray-800">
             <div className="flex items-center justify-between mb-4">
@@ -81,7 +76,6 @@ export default function DashboardHome() {
           </div>
         ))}
       </div>
-
     </div>
   );
 }

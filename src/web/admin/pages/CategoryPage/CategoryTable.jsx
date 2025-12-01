@@ -27,31 +27,31 @@ export default function CategoryTable() {
     fetchCategories();
   }, [API_BASE_URL]);
 
-// DELETE category
-const handleDelete = async (id) => {
-  if (!window.confirm("Are you sure you want to delete this category?")) return;
-  try {
-    const res = await fetch(`${API_BASE_URL}/api/admin/categories/delete/${id}`, {
-      method: "DELETE",
-    });
+  // DELETE category
+  const handleDelete = async (id) => {
+    if (!window.confirm("Are you sure you want to delete this category?")) return;
+    try {
+      const res = await fetch(`${API_BASE_URL}/api/admin/categories/delete/${id}`, {
+        method: "DELETE",
+      });
 
-    // ✅ ALWAYS parse the JSON response to get the server's message
-    const data = await res.json();
+      // ALWAYS parse JSON response to get server's message
+      const data = await res.json();
 
-    if (res.ok) {
-      // If successful, update the UI and show the success message
-      setCategories(categories.filter((c) => c._id !== id));
-      alert("✅ " + (data.message || "Category deleted successfully!"));
-    } else {
-      // ✅ If not successful, show the SPECIFIC error from the server
-      alert("❌ " + (data.message || data.error || "Failed to delete category"));
+      if (res.ok) {
+        // If successful, update UI and show success message
+        setCategories(categories.filter((c) => c._id !== id));
+        alert("✅ " + (data.message || "Category deleted successfully!"));
+      } else {
+        // If not successful, show SPECIFIC error from server
+        alert("❌ " + (data.message || data.error || "Failed to delete category"));
+      }
+    } catch (err) {
+      // This catches network errors (like CORS issues or server being down)
+      console.error("Network or fetch error:", err);
+      alert("⚠️ A network error occurred. Could not delete category.");
     }
-  } catch (err) {
-    // This catches network errors (like CORS issues or the server being down)
-    console.error("Network or fetch error:", err);
-    alert("⚠️ A network error occurred. Could not delete the category.");
-  }
-};
+  };
 
   // Enable edit mode
   const handleEdit = (category) => {
@@ -125,8 +125,8 @@ const handleDelete = async (id) => {
   };
 
   return (
-    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-6">
-      <h2 className="text-xl font-semibold text-white mb-6">Category Table</h2>
+    <div className="bg-gray-900 rounded-lg shadow-lg border border-gray-800 p-4 sm:p-6">
+      <h2 className="text-lg sm:text-xl font-semibold text-white mb-4 sm:mb-6">Category Table</h2>
       
       {error && (
         <div className="bg-red-900/30 border border-red-800 text-red-300 px-4 py-3 rounded mb-4">
@@ -134,7 +134,8 @@ const handleDelete = async (id) => {
         </div>
       )}
       
-      <div className="overflow-x-auto">
+      {/* Desktop Table View */}
+      <div className="hidden lg:block overflow-x-auto">
         <table className="min-w-full">
           <thead>
             <tr className="border-b border-gray-800">
@@ -250,6 +251,104 @@ const handleDelete = async (id) => {
             )}
           </tbody>
         </table>
+      </div>
+
+      {/* Mobile & Tablet Card View */}
+      <div className="lg:hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+        {categories.map((cat) => (
+          <div key={cat._id} className="bg-gray-800 rounded-lg p-4 border border-gray-700">
+            {/* Category Header with Image and Actions */}
+            <div className="flex justify-between items-start mb-3">
+              <div className="flex items-center gap-3">
+                {editingId === cat._id ? (
+                  <div>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handleImageChange}
+                      className="text-gray-300 text-sm"
+                    />
+                    {imagePreview && (
+                      <img 
+                        src={imagePreview} 
+                        alt="Preview" 
+                        className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md border border-gray-700 mt-2"
+                      />
+                    )}
+                  </div>
+                ) : (
+                  <img
+                    src={`${API_BASE_URL}${cat.imageUrl}`}
+                    alt={cat.name}
+                    className="w-16 h-16 sm:w-20 sm:h-20 object-cover rounded-md border border-gray-700"
+                    onError={(e) => {
+                      e.target.onerror = null;
+                      e.target.src = "https://via.placeholder.com/80?text=No+Image";
+                    }}
+                  />
+                )}
+                <h3 className="text-white font-medium text-lg">
+                  {editingId === cat._id ? (
+                    <input
+                      type="text"
+                      value={editForm.name}
+                      onChange={(e) => setEditForm({ ...editForm, name: e.target.value })}
+                      className="bg-gray-700 border border-gray-600 text-white px-2 py-1 rounded w-full focus:outline-none focus:border-yellow-500"
+                    />
+                  ) : (
+                    cat.name
+                  )}
+                </h3>
+              </div>
+              <div className="flex gap-2">
+                {editingId === cat._id ? (
+                  <>
+                    <button
+                      onClick={() => handleUpdate(cat._id)}
+                      disabled={isLoading}
+                      className="p-2 text-green-500 hover:text-green-400 transition-colors disabled:opacity-50"
+                      title="Save"
+                    >
+                      {isLoading ? "..." : <FiCheck size={18} />}
+                    </button>
+                    <button
+                      onClick={handleCancelEdit}
+                      className="p-2 text-gray-400 hover:text-red-500 transition-colors"
+                      title="Cancel"
+                    >
+                      <FiX size={18} />
+                    </button>
+                  </>
+                ) : (
+                  <>
+                    <button
+                      onClick={() => handleEdit(cat)}
+                      className="p-2 text-gray-400 hover:text-yellow-500 transition-colors"
+                      title="Edit"
+                    >
+                      <FiEdit2 size={18} />
+                    </button>
+                    <button
+                      onClick={() => handleDelete(cat._id)}
+                      disabled={isLoading}
+                      className="p-2 text-gray-400 hover:text-red-500 transition-colors disabled:opacity-50"
+                      title="Delete"
+                    >
+                      {isLoading ? "..." : <FiTrash2 size={18} />}
+                    </button>
+                  </>
+                )}
+              </div>
+            </div>
+          </div>
+        ))}
+        
+        {/* Empty state for mobile */}
+        {categories.length === 0 && !error && (
+          <div className="col-span-1 md:col-span-2 py-8 text-center text-gray-500">
+            No categories found. Add your first category to get started.
+          </div>
+        )}
       </div>
     </div>
   );

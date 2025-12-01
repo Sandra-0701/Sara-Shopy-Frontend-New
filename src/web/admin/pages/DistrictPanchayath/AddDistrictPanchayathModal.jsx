@@ -84,7 +84,7 @@ export default function AddDistrictPanchayathModal({ closeModal }) {
     setIsSubmitting(true);
 
     try {
-      // Send each panchayath and pin code individually as expected by the backend
+      // Send each panchayath and pin code individually as expected by backend
       for (const panchayath of formData.Panchayaths) {
         const response = await fetch(`${API_BASE_URL}/api/admin/districts/add`, {
           method: "POST",
@@ -127,81 +127,81 @@ export default function AddDistrictPanchayathModal({ closeModal }) {
       closeModal();
     } catch (error) {
       console.error("Error adding district:", error);
-      alert("⚠️ Something went wrong while adding the district!");
+      alert("⚠️ Something went wrong while adding district!");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex justify-center items-center z-50 p-4">
+    <div className="fixed inset-0 bg-black/30 backdrop-blur-sm flex justify-center items-center z-50 p-2 sm:p-4">
       <div className="bg-gray-900/95 backdrop-blur-md rounded-lg w-full max-w-xl max-h-[90vh] overflow-y-auto border border-gray-800 shadow-2xl">
         {/* Header */}
-        <div className="flex justify-between items-center p-6 border-b border-gray-800">
-          <h3 className="text-xl font-semibold text-white">Add New District</h3>
+        <div className="flex justify-between items-center p-4 sm:p-6 border-b border-gray-800">
+          <h3 className="text-lg sm:text-xl font-semibold text-white">Add New District</h3>
           <button
             onClick={closeModal}
-            className="text-gray-400 hover:text-white transition-colors"
+            className="text-gray-400 hover:text-white transition-colors p-1"
           >
-            <FiX size={24} />
+            <FiX size={20} sm:size={24} />
           </button>
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-6">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4 sm:space-y-6">
           {/* District Name */}
           <div>
-            <label className="block text-gray-400 mb-2">District Name</label>
+            <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">District Name</label>
             <div className="relative">
-              <FiMapPin className="absolute left-3 top-3 text-gray-500" />
+              <FiMapPin className="absolute left-3 top-2.5 sm:top-3 text-gray-500 text-sm sm:text-base" />
               <input
                 type="text"
                 name="District"
                 placeholder="Enter district name"
                 value={formData.District}
                 onChange={handleInputChange}
-                className={`w-full bg-gray-800/50 text-white border rounded-lg pl-10 pr-4 py-3 focus:outline-none focus:border-yellow-500 ${
+                className={`w-full bg-gray-800/50 text-white border rounded-lg pl-9 sm:pl-10 pr-3 sm:pr-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500 ${
                   errors.District ? "border-red-500" : "border-gray-700"
                 }`}
               />
             </div>
             {errors.District && (
-              <p className="text-red-500 text-sm mt-1">{errors.District}</p>
+              <p className="text-red-500 text-xs sm:text-sm mt-1">{errors.District}</p>
             )}
           </div>
 
           {/* Panchayaths */}
           <div>
-            <label className="block text-gray-400 mb-2">Panchayaths</label>
-            <div className="space-y-3">
+            <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Panchayaths</label>
+            <div className="space-y-2 sm:space-y-3">
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={newPanchayath}
                   onChange={(e) => setNewPanchayath(e.target.value)}
                   placeholder="Enter panchayath name"
-                  className="flex-1 bg-gray-800/50 text-white border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500"
+                  className="flex-1 bg-gray-800/50 text-white border border-gray-700 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500"
                 />
                 <button
                   type="button"
                   onClick={handleAddPanchayath}
-                  className="bg-yellow-500 text-black p-3 rounded-lg hover:bg-yellow-400 transition-colors"
+                  className="bg-yellow-500 text-black p-2 sm:p-3 rounded-lg hover:bg-yellow-400 transition-colors"
                 >
-                  <FiPlus />
+                  <FiPlus size={16} sm:size={20} />
                 </button>
               </div>
               
               {formData.Panchayaths.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1 sm:gap-2">
                   {formData.Panchayaths.map((panchayath, index) => (
-                    <div key={index} className="bg-gray-700 px-3 py-2 rounded flex items-center gap-2">
-                      {panchayath}
+                    <div key={index} className="bg-gray-700 px-2 sm:px-3 py-1 sm:py-2 rounded flex items-center gap-1 sm:gap-2">
+                      <span className="text-xs sm:text-sm">{panchayath}</span>
                       <button
                         type="button"
                         onClick={() => handleRemovePanchayath(panchayath)}
                         className="text-red-400 hover:text-red-300"
                       >
-                        <FiX size={14} />
+                        <FiX size={12} sm:size={14} />
                       </button>
                     </div>
                   ))}
@@ -212,36 +212,36 @@ export default function AddDistrictPanchayathModal({ closeModal }) {
 
           {/* Pin Codes */}
           <div>
-            <label className="block text-gray-400 mb-2">Pin Codes</label>
-            <div className="space-y-3">
+            <label className="block text-gray-400 mb-1 sm:mb-2 text-sm sm:text-base">Pin Codes</label>
+            <div className="space-y-2 sm:space-y-3">
               <div className="flex gap-2">
                 <input
                   type="text"
                   value={newPinCode}
                   onChange={(e) => setNewPinCode(e.target.value)}
                   placeholder="Enter pin code"
-                  className="flex-1 bg-gray-800/50 text-white border border-gray-700 rounded-lg px-4 py-3 focus:outline-none focus:border-yellow-500"
+                  className="flex-1 bg-gray-800/50 text-white border border-gray-700 rounded-lg px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base focus:outline-none focus:border-yellow-500"
                 />
                 <button
                   type="button"
                   onClick={handleAddPinCode}
-                  className="bg-yellow-500 text-black p-3 rounded-lg hover:bg-yellow-400 transition-colors"
+                  className="bg-yellow-500 text-black p-2 sm:p-3 rounded-lg hover:bg-yellow-400 transition-colors"
                 >
-                  <FiPlus />
+                  <FiPlus size={16} sm:size={20} />
                 </button>
               </div>
               
               {formData.PinCodes.length > 0 && (
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-1 sm:gap-2">
                   {formData.PinCodes.map((pinCode, index) => (
-                    <div key={index} className="bg-gray-700 px-3 py-2 rounded flex items-center gap-2">
-                      {pinCode}
+                    <div key={index} className="bg-gray-700 px-2 sm:px-3 py-1 sm:py-2 rounded flex items-center gap-1 sm:gap-2">
+                      <span className="text-xs sm:text-sm">{pinCode}</span>
                       <button
                         type="button"
                         onClick={() => handleRemovePinCode(pinCode)}
                         className="text-red-400 hover:text-red-300"
                       >
-                        <FiX size={14} />
+                        <FiX size={12} sm:size={14} />
                       </button>
                     </div>
                   ))}
@@ -251,22 +251,22 @@ export default function AddDistrictPanchayathModal({ closeModal }) {
           </div>
 
           {errors.items && (
-            <p className="text-red-500 text-sm">{errors.items}</p>
+            <p className="text-red-500 text-xs sm:text-sm">{errors.items}</p>
           )}
 
           {/* Buttons */}
-          <div className="flex justify-end gap-3 pt-4">
+          <div className="flex flex-col sm:flex-row justify-end gap-2 sm:gap-3 pt-2 sm:pt-4">
             <button
               type="button"
               onClick={closeModal}
-              className="px-6 py-2 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800/50 transition-colors"
+              className="w-full sm:w-auto px-4 sm:px-6 py-2 rounded-lg border border-gray-700 text-gray-300 hover:bg-gray-800/50 transition-colors text-sm sm:text-base"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={isSubmitting}
-              className="px-6 py-2 rounded-lg bg-yellow-500 text-black font-medium hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full sm:w-auto px-4 sm:px-6 py-2 rounded-lg bg-yellow-500 text-black font-medium hover:bg-yellow-400 transition-colors disabled:opacity-50 disabled:cursor-not-allowed text-sm sm:text-base"
             >
               {isSubmitting ? "Adding..." : "Add District"}
             </button>
